@@ -1,0 +1,3 @@
+<div data-checkup="{{ json_encode($checkupConfig ?? [], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) }}">
+	Загружаем программы чек-апа…
+</div>

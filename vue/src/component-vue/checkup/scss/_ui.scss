@@ -1,0 +1,762 @@
+// Общие элементы интерфейса конструктора: кнопки, ссылки, поля формы, согласия, навигация.
+
+@use "sass:color";
+@use "style" as *;
+@use "vars" as *;
+
+$block-name: "b-checkup-ui";
+
+.#{$block-name} {
+	&__mono {
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+
+		.#{$checkup-summary}__line & {
+			white-space: nowrap;
+		}
+
+		.#{$checkup-checkout}__line & {
+			grid-area: price;
+			margin-top: 0;
+			font-size: 16px;
+			font-weight: 700;
+			letter-spacing: -0.01em;
+			white-space: nowrap;
+
+			@include breakpoint(small) {
+				font-size: 17px;
+			}
+
+			@include breakpoint(medium) {
+				margin-top: 16px;
+				font-size: 19px;
+			}
+
+			@include breakpoint(large) {
+				font-size: 20px;
+			}
+		}
+
+		.#{$checkup-checkout}__line:only-child & {
+			margin-top: 0;
+		}
+	}
+
+	&__price {
+		padding-top: 30px;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		font-size: 24px;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+		align-self: end;
+
+		@include breakpoint(small) {
+			font-size: 25px;
+		}
+
+		@include breakpoint(medium) {
+			font-size: 29px;
+		}
+
+		@include breakpoint(large) {
+			font-size: clamp(24px, 14px + 2cqw, 36px);
+		}
+
+		.#{$checkup}__view .#{$checkup-programs}__card & {
+			@include checkup-motion {
+				--d: 1;
+			}
+		}
+
+		.#{$checkup}--step1 & {
+			display: flex;
+			align-items: baseline;
+			gap: 12px;
+			flex-wrap: wrap;
+			padding-top: 36px;
+		}
+
+		.#{$checkup}--step1 & small {
+			font-size: 14px;
+			font-weight: 500;
+			color: $checkup-muted;
+			letter-spacing: 0;
+
+			@include breakpoint(medium) {
+				font-size: 15px;
+			}
+		}
+
+		.#{$checkup-checkout}__sum & {
+			padding: 0;
+			align-self: center;
+			font-size: 24px;
+			display: flex;
+			align-items: baseline;
+			gap: 16px;
+
+			@include breakpoint(xlarge) {
+				font-size: 27px;
+			}
+
+			@include breakpoint(xxlarge) {
+				font-size: 30px;
+			}
+		}
+	}
+
+	&__radio {
+		position: absolute;
+		top: var(--ac-py);
+		right: var(--ac-px);
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		border: 1.5px solid $checkup-gray-81;
+		background: $bg-color;
+		transition: all 0.3s $checkup-spring;
+
+		.#{$checkup}--step1 .#{$checkup-programs}__card & {
+			top: calc(var(--program-pad-y) + 4px);
+			right: var(--program-pad-x);
+		}
+
+		.#{$checkup-addons}__card--on & {
+			border: 7px solid var(--lv-sel, $checkup-navy);
+		}
+
+		.#{$checkup-checkout}__mode--on & {
+			border: 7px solid $checkup-navy;
+		}
+
+		.#{$checkup-programs}__card & {
+			top: calc(var(--pad-y) + 6px);
+			right: var(--pad);
+			width: 28px;
+			height: 28px;
+			display: grid;
+			place-items: center;
+			color: $bg-color;
+		}
+
+		.#{$checkup-programs}__card & svg {
+			width: 15px;
+			height: 15px;
+			opacity: 0;
+			transform: scale(0.4);
+			transition: opacity 0.25s, transform 0.4s $checkup-spring;
+		}
+
+		.#{$checkup-programs}__card--selected & {
+			border-color: var(--lv-fill);
+			background: var(--lv-fill);
+		}
+
+		.#{$checkup-programs}__card--selected & svg {
+			opacity: 1;
+			transform: none;
+		}
+
+		.#{$checkup-programs}__card:hover:not(.#{$checkup-programs}__card--selected) & {
+			@include checkup-hover {
+				border-color: var(--lv-sel);
+			}
+		}
+
+		.#{$checkup-checkout}__mode & {
+			transition: border-width 0.35s $checkup-spring, border-color 0.25s;
+		}
+	}
+
+	&__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		white-space: nowrap;
+		border-radius: 12px;
+		border: 1px solid $checkup-line;
+		background: $checkup-card;
+		color: $checkup-ink;
+		padding: 12px 20px;
+		font-weight: 600;
+		font-size: 15px;
+		transition: transform 0.3s $checkup-spring, background 0.2s, opacity 0.2s, border-color 0.2s;
+
+		@include breakpoint(medium) {
+			font-size: 16px;
+		}
+
+		&--outline {
+			min-height: var(--ctl);
+			min-width: min(100%, 320px);
+			padding: 12px 20px;
+			border: 1px solid $checkup-line;
+			border-radius: 12px;
+			background: $checkup-card;
+			color: $checkup-ink;
+			font-size: 15px;
+			font-weight: 600;
+
+			@include breakpoint(medium) {
+				font-size: 16px;
+			}
+		}
+
+		&--outline:hover {
+			@include checkup-hover {
+				border-color: $checkup-navy;
+				color: $checkup-navy;
+			}
+		}
+
+		&:active {
+			transform: scale(0.97);
+		}
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+
+		&--dark {
+			background: $checkup-orange;
+			border-color: $checkup-orange;
+			color: $bg-color;
+		}
+
+		&--dark:hover {
+			@include checkup-hover {
+				background: $checkup-orange-2;
+				border-color: $checkup-orange-2;
+			}
+		}
+
+		&--lg {
+			padding: 8px 8px 8px 28px;
+			min-height: 56px;
+			font-size: 16px;
+			justify-content: space-between;
+
+			@include breakpoint(medium) {
+				min-height: var(--ctl);
+				font-size: 17px;
+			}
+		}
+
+		&--lg svg {
+			width: 34px;
+			height: 34px;
+			padding: 9px;
+			border-radius: 50%;
+			background: color.change($bg-color, $alpha: 0.2);
+		}
+
+		&--ghost {
+			background: transparent;
+			border-color: transparent;
+			color: $checkup-muted;
+		}
+
+		&[disabled] {
+			background: $checkup-line;
+			border-color: $checkup-line;
+			color: $checkup-faint;
+			cursor: not-allowed;
+			transform: none;
+			box-shadow: none;
+		}
+
+		&[aria-disabled="true"] {
+			background: $checkup-line;
+			border-color: $checkup-line;
+			color: $checkup-faint;
+			cursor: not-allowed;
+			transform: none;
+			box-shadow: none;
+		}
+
+		&[disabled]:hover {
+			@include checkup-hover {
+				background: $checkup-line;
+				border-color: $checkup-line;
+				color: $checkup-faint;
+				cursor: not-allowed;
+				transform: none;
+				box-shadow: none;
+			}
+		}
+
+		&[aria-disabled="true"]:hover {
+			@include checkup-hover {
+				background: $checkup-line;
+				border-color: $checkup-line;
+				color: $checkup-faint;
+				cursor: not-allowed;
+				transform: none;
+				box-shadow: none;
+			}
+		}
+
+		&--lg[disabled] svg {
+			background: color.change($checkup-ink, $alpha: 0.07);
+		}
+
+		&--lg[aria-disabled="true"] svg {
+			background: color.change($checkup-ink, $alpha: 0.07);
+		}
+
+		.#{$checkup-summary}__actions &[disabled] {
+			background: color.change($bg-color, $alpha: 0.12);
+			border-color: transparent;
+			color: color.change($bg-color, $alpha: 0.55);
+		}
+
+		.#{$checkup-summary}__actions &[aria-disabled="true"] {
+			background: color.change($bg-color, $alpha: 0.12);
+			border-color: transparent;
+			color: color.change($bg-color, $alpha: 0.55);
+		}
+
+		.#{$checkup-summary}__actions &[disabled]:hover {
+			@include checkup-hover {
+				background: color.change($bg-color, $alpha: 0.12);
+				border-color: transparent;
+				color: color.change($bg-color, $alpha: 0.55);
+			}
+		}
+
+		.#{$checkup-summary}__actions &[aria-disabled="true"]:hover {
+			@include checkup-hover {
+				background: color.change($bg-color, $alpha: 0.12);
+				border-color: transparent;
+				color: color.change($bg-color, $alpha: 0.55);
+			}
+		}
+
+		.#{$checkup-summary}__actions &[disabled] svg {
+			background: $white-color-10;
+		}
+
+		.#{$checkup-summary}__actions &[aria-disabled="true"] svg {
+			background: $white-color-10;
+		}
+
+		.#{$checkup-summary}__actions & {
+			min-height: var(--ctl);
+		}
+
+		.#{$checkup-summary}__actions &--dark {
+			padding: 8px 10px 8px 30px;
+
+			@include breakpoint(large) {
+				padding: 8px 8px 8px 16px;
+			}
+
+			@include breakpoint(xlarge) {
+				padding: 8px 10px 8px 30px;
+			}
+		}
+
+		.#{$checkup-addons}__banner & {
+			@include breakpoint-between(xsmall, small) {
+				width: 100%;
+			}
+		}
+
+		.#{$checkup-summary}__bar-actions & {
+			flex: 1;
+			min-height: 48px;
+			padding: 0 14px;
+			font-size: 15px;
+		}
+
+		.#{$checkup-summary}__bar-actions &--light {
+			flex: none;
+			background: transparent;
+			border: 1px solid color.change($bg-color, $alpha: 0.4);
+			color: $bg-color;
+		}
+
+		.#{$block-name}__nav--start & {
+			@include breakpoint-between(xsmall, medium) {
+				flex: none;
+				width: 100%;
+			}
+		}
+
+		.#{$block-name}__nav--start &--lg {
+			@include breakpoint-between(xsmall, medium) {
+				flex: none;
+				width: 100%;
+			}
+		}
+
+		.#{$block-name}__nav & {
+			@include breakpoint-between(xsmall, medium) {
+				flex: none;
+			}
+		}
+
+		.#{$block-name}__nav &--lg {
+			@include breakpoint-between(xsmall, medium) {
+				flex: 1;
+				min-width: 0;
+			}
+		}
+	}
+
+	&__nav {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px;
+		margin-top: 28px;
+		flex-wrap: nowrap;
+
+		@include breakpoint(medium) {
+			flex-wrap: wrap;
+		}
+
+		&--docked {
+			display: none;
+		}
+
+		&--start {
+			justify-content: flex-start;
+
+			@include breakpoint-between(xsmall, medium) {
+				flex-direction: column;
+				align-items: stretch;
+			}
+		}
+	}
+
+	&__hint {
+		.#{$block-name}__nav & {
+			color: $checkup-muted;
+			font-size: 15px;
+		}
+
+		.#{$block-name}__field & {
+			color: $checkup-faint;
+			font-size: 13px;
+		}
+
+		.#{$block-name}__field--error & {
+			display: none;
+		}
+	}
+
+	&__link {
+		background: none;
+		border: 0;
+		padding: 0;
+		color: $checkup-blue;
+		font-weight: 600;
+		font-size: 14px;
+
+		@include breakpoint(medium) {
+			font-size: 15px;
+		}
+
+		&--dotted {
+			font-weight: 500;
+			text-decoration: underline dotted;
+			text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+			text-decoration-thickness: 1px;
+			text-underline-offset: 4px;
+		}
+
+		&--dotted:hover {
+			@include checkup-hover {
+				text-decoration: underline dotted 1px;
+				text-decoration-color: currentcolor;
+				text-underline-offset: 4px;
+			}
+		}
+
+		&:hover {
+			@include checkup-hover {
+				text-decoration: underline;
+				text-underline-offset: 3px;
+			}
+		}
+
+		.#{$checkup-checkout}__line & {
+			grid-area: link;
+			margin-top: 0;
+			justify-self: end;
+			font-size: 14px;
+			font-weight: 500;
+
+			@include breakpoint(medium) {
+				margin-top: 16px;
+				font-size: 15px;
+			}
+		}
+
+		.#{$checkup-checkout}__line:only-child & {
+			margin-top: 0;
+		}
+
+		.#{$checkup-addons}__card .#{$checkup-addons}__foot & {
+			white-space: nowrap;
+		}
+	}
+
+	&__form {
+		margin-top: 20px;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+
+		@include breakpoint(medium) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.#{$checkup-checkout}__gift & {
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
+
+			@include breakpoint(medium) {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		.#{$checkup-corporate} & {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+			margin: 0;
+
+			@include breakpoint(medium) {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+	}
+
+	&__field {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		font-size: 14px;
+		color: $checkup-muted;
+
+		input {
+			font: inherit;
+			font-size: 16px;
+			color: $checkup-ink;
+			background: $checkup-card;
+			border: 1px solid $checkup-gray-87;
+			border-radius: 8px;
+			padding: 11px 16px;
+			transition: border-color 0.2s, box-shadow 0.2s;
+		}
+
+		input:hover {
+			@include checkup-hover {
+				border-color: $checkup-gray-74;
+			}
+		}
+
+		input:focus {
+			outline: none;
+			border-color: $checkup-navy;
+			box-shadow: 0 0 0 4px color.change($checkup-navy, $alpha: 0.12);
+		}
+
+		&.#{$block-name}__field--error input {
+			border-color: $checkup-err;
+		}
+
+		&.#{$block-name}__field--error textarea {
+			border-color: $checkup-err;
+		}
+
+		textarea {
+			font: inherit;
+			font-size: 16px;
+			color: $checkup-ink;
+			background: $checkup-card;
+			border: 1px solid $checkup-gray-87;
+			border-radius: 8px;
+			padding: 11px 16px;
+			min-height: 96px;
+			resize: vertical;
+			transition: border-color 0.2s, box-shadow 0.2s;
+		}
+
+		textarea:hover {
+			@include checkup-hover {
+				border-color: $checkup-gray-74;
+			}
+		}
+
+		textarea:focus {
+			outline: none;
+			border-color: $checkup-navy;
+			box-shadow: 0 0 0 4px color.change($checkup-navy, $alpha: 0.12);
+		}
+
+		.#{$checkup}__view & {
+			font-size: 15px;
+		}
+
+		.#{$checkup-corporate} & textarea {
+			min-height: 120px;
+		}
+	}
+
+	&__error {
+		.#{$block-name}__field & {
+			color: $checkup-err;
+			font-size: 13px;
+			text-wrap: balance;
+		}
+
+		.#{$block-name}__field &:empty {
+			display: none;
+		}
+
+		.#{$block-name}__consents &:empty {
+			display: none;
+		}
+
+		.#{$block-name}__consents & {
+			flex-basis: 100%;
+			text-wrap: balance;
+		}
+
+		.#{$block-name}__consents &--consent {
+			color: $checkup-err;
+			font-size: 14px;
+		}
+	}
+
+	&__required {
+		.#{$block-name}__field & {
+			color: $checkup-err;
+		}
+	}
+
+	&__optional {
+		.#{$block-name}__field & {
+			color: $checkup-faint;
+		}
+	}
+
+	&__counter {
+		.#{$block-name}__field & {
+			align-self: flex-end;
+			color: $checkup-faint;
+			font-size: 12.5px;
+			font-variant-numeric: tabular-nums;
+			margin-top: -2px;
+		}
+	}
+
+	&__consents {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 28px;
+		margin-top: 18px;
+		font-size: 14px;
+		color: $checkup-muted;
+
+		@include breakpoint(medium) {
+			font-size: 16px;
+		}
+
+		label {
+			display: flex;
+			gap: 10px;
+			align-items: flex-start;
+			cursor: pointer;
+			position: relative;
+		}
+
+		input {
+			width: 20px;
+			height: 20px;
+			accent-color: $checkup-orange;
+			margin: 0;
+			flex: none;
+			position: absolute;
+			left: 0;
+			top: 1px;
+			opacity: 0;
+			cursor: pointer;
+		}
+
+		a {
+			color: $checkup-blue;
+		}
+
+		.#{$checkup}__view & {
+			@include breakpoint-between(xsmall, medium) {
+				font-size: 15px;
+			}
+		}
+
+		label span {
+			text-wrap: balance;
+		}
+	}
+
+	&__checkbox {
+		flex: none;
+		width: 20px;
+		height: 20px;
+		margin-top: 1px;
+		border-radius: 6px;
+		border: 1.5px solid $checkup-gray-79;
+		background: $bg-color;
+		display: grid;
+		place-items: center;
+		transition: background 0.2s, border-color 0.2s, transform 0.3s $checkup-spring;
+
+		svg {
+			width: 14px;
+			height: 14px;
+			fill: none;
+			stroke: $bg-color;
+			stroke-width: 3;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			stroke-dasharray: 22;
+			stroke-dashoffset: 22;
+			transition: stroke-dashoffset 0.38s cubic-bezier(0.65, 0, 0.35, 1) 0.06s;
+		}
+
+		.#{$block-name}__consents input:checked + & {
+			background: $checkup-navy;
+			border-color: $checkup-navy;
+		}
+
+		.#{$block-name}__consents input:checked + & svg {
+			stroke-dashoffset: 0;
+		}
+
+		.#{$block-name}__consents input:active + & {
+			transform: scale(0.9);
+		}
+
+		.#{$block-name}__consents label:hover & {
+			@include checkup-hover {
+				border-color: $checkup-navy;
+			}
+		}
+
+		.#{$checkup}:not([data-input="pointer"]) .#{$block-name}__consents input:focus-visible + & {
+			outline: 2px solid $checkup-orange;
+			outline-offset: 2px;
+		}
+	}
+
+	&__feedback {
+		margin-block: 12px;
+		color: $checkup-warn;
+	}
+}

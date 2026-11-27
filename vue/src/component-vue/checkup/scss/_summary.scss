@@ -1,0 +1,387 @@
+// Панель заказа: на десктопе справа (от large), на мобильных нижняя панель.
+
+@use "sass:color";
+@use "style" as *;
+@use "vars" as *;
+
+$block-name: "b-checkup-summary";
+
+.#{$block-name} {
+	&__aside {
+		min-width: 0;
+
+		@include breakpoint-between(xsmall, large) {
+			display: none;
+		}
+
+		.#{$checkup}__grid--solo & {
+			display: none;
+		}
+	}
+
+	&__aside-inner {
+		transition: top 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+		position: sticky;
+		top: 20px;
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+
+		.#{$checkup}--step1 & {
+			height: 100%;
+		}
+	}
+
+	&__island {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		background: linear-gradient(170deg, $checkup-blue-dark, $checkup-navy 55%, $checkup-navy-2);
+		color: $bg-color;
+		border-radius: $checkup-radius;
+		padding: var(--pad-y) 0 0;
+		min-height: 100%;
+		overflow: hidden;
+
+		@include breakpoint(large only) {
+			--pad: 18px;
+		}
+
+		.#{$checkup}:not(.#{$checkup}--step1) & {
+			min-height: 0;
+		}
+
+		> * {
+			padding-inline: var(--pad);
+		}
+
+		h4 {
+			font-size: 14px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			font-weight: 700;
+			color: $white-color-88;
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 16px;
+		}
+
+		h4 span:last-child {
+			color: color.change($bg-color, $alpha: 0.55);
+			letter-spacing: 0;
+			text-transform: none;
+			font-weight: 500;
+		}
+	}
+
+	&__lines {
+		display: grid;
+		gap: 0;
+		position: relative;
+
+		.#{$block-name}__bar-body & {
+			opacity: 0;
+			transition: opacity 0.25s ease;
+			padding: 0 20px 14px;
+		}
+
+		.#{$block-name}__bar--open .#{$block-name}__bar-body & {
+			opacity: 1;
+			transition: opacity 0.3s ease 0.1s;
+		}
+	}
+
+	&__line {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 12px 0;
+		border-bottom: 1px solid $white-color-10;
+		font-size: 15.5px;
+
+		small {
+			display: block;
+			color: $gray-light-color;
+			font-size: 13.5px;
+			text-wrap: balance;
+		}
+
+		> div {
+			text-wrap: balance;
+		}
+	}
+
+	&__gift {
+		margin: 22px var(--pad) 0;
+		border-radius: 10px;
+		background: $white-color-10;
+		padding: 12px 14px;
+		font-size: 14.5px;
+		line-height: 1.45;
+
+		&:empty {
+			display: none;
+		}
+
+		b {
+			display: block;
+			font-size: 12.5px;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: color.change($bg-color, $alpha: 0.7);
+			margin-bottom: 4px;
+		}
+	}
+
+	&__empty {
+		.#{$block-name}__gift & {
+			color: $gray-light-color;
+		}
+	}
+
+	&__total {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-top: 26px;
+
+		> span:first-child {
+			color: color.change($bg-color, $alpha: 0.7);
+			font-size: 15px;
+		}
+	}
+
+	&__roll {
+		display: inline-flex;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1;
+
+		.#{$block-name}__total & {
+			font-size: 32px;
+		}
+
+		.#{$block-name}__bar-head & {
+			font-size: 20px;
+
+			@include breakpoint(medium) {
+				font-size: 22px;
+			}
+		}
+	}
+
+	&__save {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-top: 6px;
+		font-size: 13.5px;
+		color: color.change($bg-color, $alpha: 0.66);
+		font-variant-numeric: tabular-nums;
+
+		s {
+			text-decoration-thickness: 1px;
+		}
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__note {
+		margin-top: 22px;
+		font-size: 13.5px;
+		color: color.change($bg-color, $alpha: 0.66);
+		line-height: 1.5;
+		text-wrap: balance;
+	}
+
+	&__spacer {
+		flex: 1;
+		min-height: 32px;
+	}
+
+	&__actions {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding-bottom: var(--pad-y);
+		position: relative;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__back {
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 6px;
+		min-height: 44px;
+		padding: 0 12px 0 0;
+		border: 0;
+		background: none;
+		color: $white-color-72;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.2;
+		cursor: pointer;
+		transition: color 0.2s ease;
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+
+		&:hover {
+			@include checkup-hover {
+				color: $bg-color;
+			}
+		}
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+
+		.#{$block-name}__bar-actions & {
+			flex-basis: 100%;
+			min-height: 40px;
+		}
+	}
+
+	&__bar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: $checkup-page-bottom;
+		padding-top: 0;
+		padding-right: max(12px, env(safe-area-inset-right, 0px));
+		padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+		padding-left: max(12px, env(safe-area-inset-left, 0px));
+		z-index: 20;
+		display: block;
+		pointer-events: none;
+
+		@include breakpoint-between(xsmall, large) {
+			visibility: hidden;
+			transform: translateY(calc(100% + 24px));
+			transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.45s;
+		}
+
+		@include breakpoint(large) {
+			display: none;
+		}
+
+		&--show {
+			@include breakpoint-between(xsmall, large) {
+				visibility: visible;
+				transform: none;
+				transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+			}
+		}
+	}
+
+	&__bar-inner {
+		pointer-events: auto;
+		max-width: 560px;
+		margin: 0 auto;
+		background: linear-gradient(170deg, $checkup-blue-dark, $checkup-navy);
+		color: $bg-color;
+		border-radius: 16px;
+		box-shadow: 0 20px 50px -20px color.change($checkup-navy-deep, $alpha: 0.7);
+		overflow: hidden;
+	}
+
+	&__bar-head {
+		width: 100%;
+		background: none;
+		border: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 14px 20px;
+		color: inherit;
+
+		svg {
+			width: 18px;
+			height: 18px;
+			transition: transform 0.35s $checkup-ease;
+		}
+
+		.#{$block-name}__bar--open & svg {
+			transform: rotate(180deg);
+		}
+	}
+
+	&__bar-title {
+		.#{$block-name}__bar-head & {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 15px;
+
+			@include breakpoint(medium) {
+				font-size: 16px;
+			}
+		}
+	}
+
+	&__badge {
+		min-width: 22px;
+		height: 22px;
+		padding: 0 6px;
+		border-radius: 999px;
+		background: $checkup-orange;
+		color: $bg-color;
+		font-size: 13.5px;
+		font-weight: 600;
+		display: grid;
+		place-items: center;
+	}
+
+	&__bar-body {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+		.#{$block-name}__bar--open & {
+			grid-template-rows: 1fr;
+		}
+
+		> div {
+			overflow: hidden auto;
+			max-height: 804px;
+			overscroll-behavior: contain;
+		}
+	}
+
+	&__bar-actions {
+		opacity: 0;
+		transition: opacity 0.25s ease;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding: 0 16px 16px;
+
+		.#{$block-name}__bar--open & {
+			opacity: 1;
+			transition: opacity 0.3s ease 0.1s;
+		}
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__bar-total {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+}

@@ -1,0 +1,11 @@
+// Стили конструктора чек-апа. Каждый файл в scss/ — отдельный БЭМ-блок.
+
+@use "scss/base";
+@use "scss/ui";
+@use "scss/programs";
+@use "scss/addons";
+@use "scss/checkout";
+@use "scss/summary";
+@use "scss/result";
+@use "scss/corporate";
+@use "scss/dialog";

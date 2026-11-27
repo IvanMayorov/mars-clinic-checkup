@@ -1,0 +1,409 @@
+// Шаг 4: статус оплаты и анимация печати чека.
+
+@use "sass:color";
+@use "style" as *;
+@use "vars" as *;
+
+$block-name: "b-checkup-result";
+
+.#{$block-name} {
+	&__seg {
+		position: relative;
+		display: inline-grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		background: $checkup-bg;
+		border-radius: 12px;
+		padding: 4px;
+		max-width: 100%;
+
+		button {
+			border: 0;
+			background: none;
+			padding: 9px 10px;
+			border-radius: 8px;
+			font-size: 14px;
+			font-weight: 600;
+			color: $checkup-muted;
+			white-space: nowrap;
+
+			@include breakpoint(small) {
+				padding: 9px 11px;
+			}
+
+			@include breakpoint(medium) {
+				padding: 9px 16px;
+				font-size: 15px;
+			}
+
+			@include breakpoint(large) {
+				padding: 9px 18px;
+				font-size: 16px;
+			}
+		}
+	}
+
+	&__seg-ink {
+		position: absolute;
+		inset: 4px;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		background: $checkup-navy;
+		border-radius: 8px;
+		pointer-events: none;
+		transition: clip-path 0.55s $checkup-spring;
+
+		span {
+			display: grid;
+			place-items: center;
+			padding: 9px 10px;
+			font-size: 14px;
+			font-weight: 600;
+			color: $bg-color;
+			white-space: nowrap;
+
+			@include breakpoint(small) {
+				padding: 9px 11px;
+			}
+
+			@include breakpoint(medium) {
+				padding: 9px 16px;
+				font-size: 15px;
+			}
+
+			@include breakpoint(large) {
+				padding: 9px 18px;
+				font-size: 16px;
+			}
+		}
+	}
+
+	&__body {
+		box-shadow: $checkup-card-shadow;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+		align-items: start;
+		background: $checkup-card;
+		border-radius: $checkup-radius;
+		padding: var(--pad-y) var(--pad);
+
+		@include breakpoint(medium) {
+			grid-template-columns: minmax(0, 1fr) 270px;
+			gap: 20px;
+		}
+
+		@include breakpoint(large) {
+			grid-template-columns: minmax(0, 1fr) 307px;
+			gap: 27px;
+		}
+
+		@include breakpoint(xlarge) {
+			grid-template-columns: minmax(0, 1fr) 320px;
+			gap: 30px;
+		}
+	}
+
+	&__title {
+		text-wrap: balance;
+
+		.#{$block-name}__body & {
+			font-size: 26px;
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			line-height: 1.15;
+			margin-top: 14px;
+
+			@include breakpoint(xlarge) {
+				font-size: 28px;
+			}
+
+			@include breakpoint(xxlarge) {
+				font-size: 32px;
+			}
+		}
+	}
+
+	&__lead {
+		text-wrap: balance;
+
+		@include breakpoint-between(xsmall, medium) {
+			font-size: 15.5px;
+		}
+
+		.#{$block-name}__body & {
+			font-size: 14px;
+			margin-top: 10px;
+
+			@include breakpoint(medium) {
+				font-size: 17px;
+			}
+		}
+	}
+
+	&__demo {
+		display: flex;
+		gap: 10px;
+		align-items: center;
+		flex-wrap: wrap;
+		margin-bottom: var(--gap);
+		font-size: 14px;
+		color: $checkup-muted;
+	}
+
+	&__status {
+		display: inline-flex;
+		gap: 8px;
+		align-items: center;
+		font-size: 14px;
+		font-weight: 700;
+		text-wrap: balance;
+
+		@include breakpoint(medium) {
+			font-size: 15px;
+		}
+
+		&--ok {
+			color: $checkup-ok;
+		}
+
+		&--wait {
+			color: $checkup-ink;
+		}
+
+		&--bad {
+			color: $checkup-orange;
+		}
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+	}
+
+	&__draw {
+		path {
+			stroke-dasharray: 30;
+			stroke-dashoffset: 30;
+			animation: checkup-draw 0.6s 0.2s $checkup-ease forwards;
+		}
+	}
+
+	&__steps {
+		list-style: none;
+		padding: 0;
+		margin: 22px 0 0;
+		display: grid;
+		gap: 12px;
+
+		li {
+			display: flex;
+			gap: 12px;
+			font-size: 15px;
+
+			@include breakpoint(medium) {
+				font-size: 16px;
+			}
+		}
+
+		li b {
+			flex: none;
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			background: $checkup-cream;
+			color: $checkup-orange;
+			display: grid;
+			place-items: center;
+			font-size: 13.5px;
+		}
+
+		li span {
+			text-wrap: balance;
+		}
+	}
+
+	&__printer {
+		width: 100%;
+		max-width: 300px;
+		margin: 0 auto;
+		position: relative;
+	}
+
+	&__housing {
+		position: relative;
+		z-index: 2;
+		height: 60px;
+		border-radius: 12px 12px 8px 8px;
+		background: $checkup-bg;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0 16px;
+		font-size: 13.5px;
+
+		b {
+			font-family: $checkup-font-mono;
+			letter-spacing: 0.2em;
+			font-size: 13px;
+		}
+
+		span {
+			color: $checkup-muted;
+			display: flex;
+			gap: 6px;
+			align-items: center;
+		}
+
+		span i {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: $checkup-ok;
+		}
+
+		&--busy span i {
+			background: $checkup-orange;
+			animation: checkup-blink 0.6s infinite;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			left: 26px;
+			right: 26px;
+			bottom: 8px;
+			height: 5px;
+			border-radius: 5px;
+			background: $checkup-navy;
+		}
+	}
+
+	&__feed {
+		position: relative;
+		z-index: 1;
+		margin: -12px auto 0;
+		width: 252px;
+		overflow: hidden;
+		padding-bottom: 20px;
+	}
+
+	&__paper {
+		background: $bg-color;
+		color: $checkup-ink;
+		font-family: $checkup-font-mono;
+		font-size: 11.5px;
+		line-height: 16px;
+		padding: 22px 16px 26px;
+		filter: drop-shadow(0 8px 10px color.change($checkup-black, $alpha: 0.14));
+		mask: conic-gradient(
+			from -45deg at bottom,
+			transparent,
+			$checkup-black 1deg 89deg,
+			transparent 90deg
+		) 50% / 10px 100%;
+	}
+
+	&__center {
+		.#{$block-name}__paper & {
+			text-align: center;
+		}
+
+		.#{$block-name}__paper &--gift {
+			margin-top: 8px;
+		}
+	}
+
+	&__accent {
+		.#{$block-name}__paper & {
+			font-weight: 600;
+			letter-spacing: 0.2em;
+			font-size: 12.5px;
+		}
+	}
+
+	&__dim {
+		.#{$block-name}__paper & {
+			color: $checkup-gray-49;
+		}
+	}
+
+	&__row {
+		.#{$block-name}__paper & {
+			display: flex;
+			justify-content: space-between;
+			gap: 8px;
+		}
+	}
+
+	&__total {
+		.#{$block-name}__paper & {
+			font-size: 13.5px;
+			font-weight: 600;
+		}
+	}
+
+	&__barcode {
+		.#{$block-name}__paper & {
+			display: flex;
+			gap: 1px;
+			height: 30px;
+			justify-content: center;
+			margin: 10px 0 6px;
+		}
+
+		.#{$block-name}__paper & i {
+			background: $checkup-ink;
+			display: block;
+		}
+	}
+
+	&__reprint {
+		display: block;
+		margin: 6px auto 0;
+	}
+
+	&__loader {
+		width: 56px;
+		height: 56px;
+		margin: 10px 0 18px;
+		position: relative;
+
+		i {
+			position: absolute;
+			inset: 0;
+			border-radius: 50%;
+			border: 3px solid $checkup-line;
+			border-top-color: $checkup-orange;
+			animation: checkup-sp 1s linear infinite;
+		}
+
+		i:nth-child(2) {
+			inset: 10px;
+			border-top-color: $checkup-navy;
+			animation-duration: 1.6s;
+			animation-direction: reverse;
+		}
+	}
+
+	&__nowrap {
+		white-space: nowrap;
+	}
+
+	&__housing-status {
+		font-style: normal;
+	}
+}
+
+@keyframes checkup-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes checkup-blink {
+	50% {
+		opacity: 0.3;
+	}
+}

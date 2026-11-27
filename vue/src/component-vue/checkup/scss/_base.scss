@@ -1,0 +1,803 @@
+// Каркас конструктора: корневой блок, шапка шагов, сетка с панелью заказа, уведомление.
+
+@use "sass:color";
+@use "style" as *;
+@use "vars" as *;
+
+$block-name: "b-checkup";
+
+.#{$block-name} {
+	--gut: 16px;
+	--pad: 16px;
+	--gap: 12px;
+	--program-gap: 16px;
+	--program-pad-x: 20px;
+	--program-pad-y: 20px;
+	--v-page: 12px;
+	--v-bottom: 120px;
+	--pad-y: var(--pad);
+	--ctl: 64px;
+	--ac-px: 16px;
+	--ac-py: 24px;
+	--b: 0.801px;
+
+	color-scheme: light;
+	background: $checkup-page;
+	color: $checkup-ink;
+	font-family: $checkup-font;
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	text-wrap: pretty;
+
+	@include breakpoint(small) {
+		--gut: 15px;
+		--ac-px: 17px;
+		--b: 0.821px;
+	}
+
+	@include breakpoint(medium) {
+		--pad: 22px;
+		--gap: 15px;
+		--v-page: 18px;
+		--ac-px: 22px;
+		--b: 0.948px;
+	}
+
+	@include breakpoint(large) {
+		--pad: 27px;
+		--gap: 17px;
+		--program-pad-x: 25px;
+		--v-page: 25px;
+		--ac-px: 24px;
+		--b: 0.7px;
+	}
+
+	@include breakpoint(xlarge) {
+		--pad: 32px;
+		--gap: 18px;
+		--program-gap: 20px;
+		--program-pad-x: 31px;
+		--program-pad-y: 26px;
+		--v-page: 31px;
+		--b: 0.844px;
+	}
+
+	@include breakpoint(xxlarge) {
+		--pad: 35px;
+		--program-gap: 23px;
+		--program-pad-x: 35px;
+		--program-pad-y: 29px;
+		--v-page: 32px;
+		--b: 0.972px;
+	}
+
+	&--lv-start {
+		--lv-dark: #{$checkup-orange-soft};
+		--lv: #{$orange-color-1};
+		--lv-sel: #{$orange-color-1};
+		--lv-fill: #{$checkup-orange-dark};
+		--lv-deep: #{$checkup-orange-deep};
+		--lv-soft: #{$light-orange-color};
+		--lv-line: #{$checkup-orange-line};
+		--lv-stripe: linear-gradient(90deg, #{$checkup-orange-2}, #{$orange-color-1});
+		--lv-bg: linear-gradient(180deg, #{$light-orange-color} 0, #{$bg-color} 46%);
+		--lv-band: linear-gradient(100deg, #{$orange-hover-color} 0, #{$light-orange-color} 38%, #{$bg-color} 88%);
+	}
+
+	&--lv-optimal {
+		--lv-dark: #{$checkup-blue-soft};
+		--lv: #{$accent-color};
+		--lv-sel: #{$accent-color};
+		--lv-fill: #{$accent-color};
+		--lv-deep: #{$checkup-navy};
+		--lv-soft: #{$tertiary-color};
+		--lv-line: #{$checkup-blue-line};
+		--lv-stripe: linear-gradient(90deg, #{$checkup-blue-stripe}, #{$checkup-navy});
+		--lv-bg: linear-gradient(180deg, #{$doc-bg-color} 0, #{$bg-color} 46%);
+		--lv-band: linear-gradient(100deg, #{$checkup-blue-band} 0, #{$doc-bg-color} 38%, #{$bg-color} 88%);
+	}
+
+	&--lv-extended {
+		--lv-dark: #{$checkup-gray-90};
+		--lv: #{$checkup-gray-60};
+		--lv-sel: #{$checkup-gray-47};
+		--lv-fill: #{$checkup-gray-41};
+		--lv-deep: #{$checkup-gray-33};
+		--lv-soft: #{$tertiary-color};
+		--lv-line: #{$checkup-gray-77};
+		--lv-stripe: linear-gradient(
+			90deg,
+			#{$placeholder-color},
+			#{$grey-color-2} 45%,
+			#{$checkup-gray-70} 70%,
+			#{$checkup-gray-55}
+		);
+		--lv-bg: linear-gradient(
+			155deg,
+			#{$bg-color} 0,
+			#{$tertiary-color} 30%,
+			#{$grey-hover-color} 52%,
+			#{$border-color} 78%,
+			#{$light-grey-color} 100%
+		);
+		--lv-band: linear-gradient(
+			100deg,
+			#{$border-color} 0,
+			#{$light-grey-color} 30%,
+			#{$grey-color-2} 62%,
+			#{$grey-hover-color} 100%
+		);
+	}
+
+	// Изоляция от глобальных стилей сайта (index: normalize, base.scss, _main/styles.scss):
+	// внутри чек-апа у тегов значения браузера, дизайн задают только классы чек-апа.
+	text-rendering: auto;
+
+	:where(h1, h2, h3, h4, h5, h6) {
+		margin: revert;
+		padding: revert;
+		font-size: revert;
+		font-weight: revert;
+		line-height: revert;
+		color: revert;
+		text-wrap: revert;
+	}
+
+	:where(p, dd, dl, figcaption, figure, form, blockquote, q, fieldset) {
+		margin: revert;
+		padding: revert;
+		quotes: revert;
+	}
+
+	:where(b, strong) {
+		font-weight: revert;
+	}
+
+	:where(small, sub, sup, pre, code, kbd, samp) {
+		position: revert;
+		inset: revert;
+		font-family: revert;
+		font-size: revert;
+		line-height: revert;
+		vertical-align: revert;
+	}
+
+	:where(img) {
+		display: revert;
+		width: revert;
+		max-width: revert;
+		height: revert;
+		margin: revert;
+		border-style: revert;
+		font-style: revert;
+	}
+
+	:where(button, input, select, textarea, optgroup) {
+		margin: revert;
+		overflow: revert;
+		font: revert;
+		letter-spacing: revert;
+		text-transform: revert;
+		color: revert;
+		background-image: revert;
+		cursor: revert;
+		appearance: revert;
+	}
+
+	:where([type="checkbox"], [type="radio"]) {
+		padding: revert;
+	}
+
+	:where([type="search"]) {
+		outline-offset: revert;
+	}
+
+	:where(legend, progress, details, summary, hr, abbr, address, time, table, ol, ul, a, header, footer, main) {
+		display: revert;
+		width: revert;
+		max-width: revert;
+		height: revert;
+		padding: revert;
+		margin: revert;
+		overflow: revert;
+		flex: revert;
+		list-style: revert;
+		border-color: revert;
+		border-collapse: revert;
+		border-spacing: revert;
+		text-indent: revert;
+		white-space: revert;
+		vertical-align: revert;
+		font-style: revert;
+		text-decoration: revert;
+		text-decoration-skip-ink: revert;
+		color: revert;
+		background-color: revert;
+		cursor: revert;
+	}
+
+	:where(*) {
+		outline: revert;
+	}
+
+	:where(*)::before,
+	:where(*)::after {
+		box-sizing: revert;
+		user-select: revert;
+	}
+
+	:where(:disabled) {
+		cursor: revert;
+	}
+
+	a:where(:not([class])) {
+		color: revert;
+		text-decoration: revert;
+		text-decoration-skip-ink: revert;
+	}
+
+	textarea:where(:not([rows])) {
+		max-width: revert;
+		vertical-align: revert;
+	}
+
+	:where(*) {
+		box-sizing: border-box;
+
+		@include checkup-reduced-motion {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.12s !important;
+		}
+	}
+
+	:where(button) {
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	:where(:focus-visible) {
+		outline: 2px solid $checkup-orange;
+		outline-offset: 2px;
+	}
+
+	&[data-input="pointer"] :focus-visible {
+		outline: none;
+	}
+
+	:where(h1) {
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	:where(h2) {
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	:where(h3) {
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	:where(h4) {
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	:where(table) {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 15px;
+		min-width: 520px;
+	}
+
+	:where(th) {
+		padding: 9px 12px;
+		border-bottom: 1px solid $checkup-line;
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	:where(td) {
+		padding: 9px 12px;
+		border-bottom: 1px solid $checkup-line;
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	:where(th:first-child) {
+		text-align: left;
+	}
+
+	:where(td:first-child) {
+		text-align: left;
+	}
+
+	:where(thead th) {
+		position: sticky;
+		top: 0;
+		background: $checkup-card;
+		z-index: 1;
+		font-weight: 700;
+	}
+
+	:where(#cmp) {
+		@include breakpoint(large) {
+			display: none;
+		}
+	}
+
+	:where(*::before) {
+		@include checkup-reduced-motion {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.12s !important;
+		}
+	}
+
+	:where(*::after) {
+		@include checkup-reduced-motion {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.12s !important;
+		}
+	}
+
+	:where(h5) {
+		text-wrap: balance;
+	}
+
+	:where(h6) {
+		text-wrap: balance;
+	}
+
+	:where([hidden]) {
+		display: none !important;
+	}
+
+	&__wrap {
+		max-width: $checkup-container;
+		margin: 0 auto;
+		padding-top: 24px;
+		padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+		padding-bottom: var(--v-bottom);
+		padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+
+		@include breakpoint(medium) {
+			padding-top: 26px;
+			padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+			padding-bottom: var(--v-bottom);
+			padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+		}
+
+		@include breakpoint(large) {
+			padding-top: 35px;
+			padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+			padding-bottom: var(--v-bottom);
+			padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+		}
+
+		@include breakpoint(xlarge) {
+			padding-top: 44px;
+			padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+			padding-bottom: var(--v-bottom);
+			padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+		}
+
+		@include breakpoint(xxlarge) {
+			padding-top: 49px;
+			padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+			padding-bottom: var(--v-bottom);
+			padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+		}
+	}
+
+	&__stepper {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex-wrap: wrap;
+
+		.#{$block-name}__head & {
+			@include breakpoint-between(xsmall, large) {
+				order: -1;
+				position: relative;
+				flex-wrap: nowrap;
+				overflow-x: auto;
+				scrollbar-width: none;
+				-webkit-overflow-scrolling: touch;
+				margin-inline: calc(-1 * var(--gut));
+				padding-inline: var(--gut);
+			}
+		}
+
+		.#{$block-name}__head &::-webkit-scrollbar {
+			@include breakpoint-between(xsmall, large) {
+				display: none;
+			}
+		}
+
+		.#{$block-name}:not(.#{$block-name}--step1) .#{$block-name}__head & {
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			gap: 2px;
+			background: $grey-hover-color;
+			border-radius: 14px;
+			padding: 4px;
+			margin-inline: 0;
+			overflow: visible;
+			width: 100%;
+		}
+
+		.#{$block-name}--step1 .#{$block-name}__head & {
+			display: none;
+		}
+	}
+
+	&__step {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 40px;
+		padding: 0 16px;
+		border-radius: 12px;
+		font-size: 14px;
+		color: $checkup-faint;
+		font-weight: 500;
+		white-space: nowrap;
+		transition: background 0.3s, color 0.3s;
+
+		@include breakpoint(medium) {
+			font-size: 15px;
+		}
+
+		b {
+			font-weight: 500;
+			min-width: 10px;
+			text-align: center;
+			display: grid;
+			place-items: center;
+		}
+
+		b svg {
+			width: 13px;
+			height: 13px;
+			color: $checkup-muted;
+		}
+
+		&--done {
+			color: $checkup-muted;
+		}
+
+		&--current {
+			color: $checkup-ink;
+			font-weight: 700;
+			background: $light-grey-color;
+		}
+
+		&--current b {
+			color: $checkup-ink;
+			font-weight: 600;
+		}
+
+		.#{$block-name}__head & {
+			@include breakpoint-between(xsmall, large) {
+				flex: none;
+			}
+		}
+
+		.#{$block-name}:not(.#{$block-name}--step1) .#{$block-name}__head & {
+			flex: none;
+			justify-content: center;
+			min-width: 40px;
+			padding: 0 12px;
+			gap: 8px;
+			font-size: 14.5px;
+		}
+
+		.#{$block-name}:not(.#{$block-name}--step1) .#{$block-name}__head &--current {
+			flex: 1;
+			background: $bg-color;
+			box-shadow: 0 1px 3px color.change($checkup-shadow, $alpha: 0.08);
+		}
+
+		.#{$block-name}:not(.#{$block-name}--step1) .#{$block-name}__head &:not(.#{$block-name}__step--current) span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+
+	&__head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: 20px 32px;
+		margin-bottom: 14px;
+
+		@include breakpoint(large) {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		@include breakpoint(xlarge) {
+			margin-bottom: 18px;
+		}
+
+		@include breakpoint(xxlarge) {
+			margin-bottom: 20px;
+		}
+
+		h2 {
+			font-size: 25px;
+			line-height: 1.1;
+			font-weight: 700;
+			letter-spacing: -0.03em;
+
+			@include breakpoint(small) {
+				font-size: 26px;
+			}
+
+			@include breakpoint(medium) {
+				font-size: 29px;
+			}
+
+			@include breakpoint(large) {
+				font-size: 32px;
+			}
+
+			@include breakpoint(xlarge) {
+				font-size: 35px;
+			}
+
+			@include breakpoint(xxlarge) {
+				font-size: 37px;
+			}
+		}
+
+		p {
+			margin: 10px 0 0;
+			color: $checkup-muted;
+			font-size: 15px;
+			text-wrap: balance;
+
+			@include breakpoint(medium) {
+				font-size: 17px;
+			}
+		}
+
+		.#{$block-name}:not(.#{$block-name}--step1) & {
+			@include breakpoint(large) {
+				grid-template-columns: minmax(0, 1fr) 300px;
+				column-gap: 40px;
+			}
+
+			@include breakpoint(xlarge) {
+				grid-template-columns: minmax(0, 1fr) 307px;
+				column-gap: 44px;
+			}
+
+			@include breakpoint(xxlarge) {
+				grid-template-columns: minmax(0, 1fr) 346px;
+				column-gap: 49px;
+			}
+		}
+
+		.#{$block-name}--step1 & {
+			margin-bottom: 24px;
+			grid-template-columns: minmax(0, 1fr);
+
+			@include breakpoint(large) {
+				margin-bottom: 31px;
+			}
+
+			@include breakpoint(xlarge) {
+				margin-bottom: 38px;
+			}
+
+			@include breakpoint(xxlarge) {
+				margin-bottom: 43px;
+			}
+		}
+
+		.#{$block-name}--step1 & p {
+			max-width: 36em;
+			margin-inline: auto;
+		}
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--gap);
+		align-items: stretch;
+
+		@include breakpoint(large) {
+			grid-template-columns: minmax(0, 1fr) 300px;
+		}
+
+		@include breakpoint(xlarge) {
+			grid-template-columns: minmax(0, 1fr) 307px;
+		}
+
+		@include breakpoint(xxlarge) {
+			grid-template-columns: minmax(0, 1fr) 346px;
+		}
+
+		.#{$block-name}:not(.#{$block-name}--step1) & {
+			@include breakpoint(large) {
+				column-gap: 40px;
+			}
+
+			@include breakpoint(xlarge) {
+				column-gap: 44px;
+			}
+
+			@include breakpoint(xxlarge) {
+				column-gap: 49px;
+			}
+		}
+
+		&--solo {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&__stage {
+		min-width: 0;
+	}
+
+	&__view {
+		animation: checkup-view-in 0.5s $checkup-ease both;
+	}
+
+	&__heading {
+		.#{$block-name}--step1 & {
+			text-align: left;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: center;
+			gap: 20px 40px;
+
+			@include breakpoint(large) {
+				grid-template-columns: minmax(0, 1fr) auto;
+			}
+		}
+
+		.#{$block-name}--step1 & h1 {
+			font-size: 26px;
+			line-height: 1.15;
+			margin-bottom: 12px;
+
+			@include breakpoint(large) {
+				font-size: 31px;
+			}
+
+			@include breakpoint(xlarge) {
+				font-size: 38px;
+			}
+
+			@include breakpoint(xxlarge) {
+				font-size: 42px;
+			}
+		}
+
+		.#{$block-name}--step1 & p {
+			margin: 0;
+			max-width: 48em;
+			font-size: 16px;
+			color: $checkup-ink;
+
+			@include breakpoint(xlarge) {
+				font-size: 17px;
+			}
+
+			@include breakpoint(xxlarge) {
+				font-size: 19px;
+			}
+		}
+	}
+
+	&__toast {
+		position: fixed;
+		left: 50%;
+		top: calc(14px + env(safe-area-inset-top, 0px));
+		transform: translateX(-50%) translateY(-20px) scale(0.9);
+		opacity: 0;
+		background: $checkup-navy;
+		color: $bg-color;
+		padding: 12px 18px 12px 14px;
+		border-radius: 14px;
+		font-size: 14.5px;
+		display: flex;
+		gap: 10px;
+		align-items: center;
+		z-index: 50;
+		transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+		pointer-events: none;
+		max-width: 343px;
+		box-shadow: 0 14px 40px -14px $black-color-50;
+		width: max-content;
+		line-height: 1.35;
+
+		@include breakpoint(small) {
+			max-width: 398px;
+		}
+
+		@include breakpoint(medium) {
+			padding: 10px 18px 10px 12px;
+			border-radius: 12px;
+			font-size: 15px;
+			max-width: 736px;
+		}
+
+		@include breakpoint(large) {
+			max-width: 992px;
+		}
+
+		@include breakpoint(xlarge) {
+			max-width: 1248px;
+		}
+
+		@include breakpoint(xxlarge) {
+			max-width: 1408px;
+		}
+
+		&--show {
+			transform: translateX(-50%);
+			opacity: 1;
+		}
+
+		i {
+			width: 22px;
+			height: 22px;
+			border-radius: 50%;
+			background: $checkup-orange;
+			display: grid;
+			place-items: center;
+			flex: none;
+		}
+
+		svg {
+			width: 13px;
+			height: 13px;
+			color: $bg-color;
+		}
+
+		span {
+			text-wrap: balance;
+		}
+	}
+
+	&__compare {
+		.#{$block-name}--step1 & {
+			@include breakpoint-between(xsmall, large) {
+				justify-self: start;
+			}
+
+			@include breakpoint-between(xsmall, medium) {
+				width: 100%;
+			}
+		}
+	}
+}
+
+html.checkup-scroll-lock {
+	overflow: hidden;
+}
+
+@keyframes checkup-view-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+		filter: blur(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}

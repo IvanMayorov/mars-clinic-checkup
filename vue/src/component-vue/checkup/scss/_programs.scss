@@ -1,0 +1,680 @@
+// Шаг 1: карточки программ и блок связи с менеджером.
+
+@use "sass:color";
+@use "style" as *;
+@use "vars" as *;
+
+$block-name: "b-checkup-programs";
+
+.#{$block-name} {
+	&__card {
+		position: relative;
+		grid-row: auto;
+		display: grid;
+		grid-template-rows: none;
+		background: var(--lv-bg, $checkup-card);
+		border-radius: $checkup-radius;
+		padding: var(--pad-y) var(--pad);
+		border: 1px solid $border-color;
+		cursor: pointer;
+		transition: border-color 0.25s, box-shadow 0.3s, transform 0.4s $checkup-spring;
+		border-color: var(--lv-line, $border-color);
+		overflow: hidden;
+		isolation: isolate;
+
+		@include breakpoint(large) {
+			grid-row: span 6;
+			grid-template-rows: subgrid;
+		}
+
+		&--lv-start {
+			--lv-dark: #{$checkup-orange-soft};
+			--lv: #{$orange-color-1};
+			--lv-sel: #{$orange-color-1};
+			--lv-fill: #{$checkup-orange-dark};
+			--lv-deep: #{$checkup-orange-deep};
+			--lv-soft: #{$light-orange-color};
+			--lv-line: #{$checkup-orange-line};
+			--lv-stripe: linear-gradient(90deg, #{$checkup-orange-2}, #{$orange-color-1});
+			--lv-bg: linear-gradient(180deg, #{$light-orange-color} 0, #{$bg-color} 46%);
+			--lv-band: linear-gradient(100deg, #{$orange-hover-color} 0, #{$light-orange-color} 38%, #{$bg-color} 88%);
+		}
+
+		&--lv-optimal {
+			--lv-dark: #{$checkup-blue-soft};
+			--lv: #{$accent-color};
+			--lv-sel: #{$accent-color};
+			--lv-fill: #{$accent-color};
+			--lv-deep: #{$checkup-navy};
+			--lv-soft: #{$tertiary-color};
+			--lv-line: #{$checkup-blue-line};
+			--lv-stripe: linear-gradient(90deg, #{$checkup-blue-stripe}, #{$checkup-navy});
+			--lv-bg: linear-gradient(180deg, #{$doc-bg-color} 0, #{$bg-color} 46%);
+			--lv-band: linear-gradient(100deg, #{$checkup-blue-band} 0, #{$doc-bg-color} 38%, #{$bg-color} 88%);
+		}
+
+		&--lv-extended {
+			--lv-dark: #{$checkup-gray-90};
+			--lv: #{$checkup-gray-60};
+			--lv-sel: #{$checkup-gray-47};
+			--lv-fill: #{$checkup-gray-41};
+			--lv-deep: #{$checkup-gray-33};
+			--lv-soft: #{$tertiary-color};
+			--lv-line: #{$checkup-gray-77};
+			--lv-stripe: linear-gradient(
+				90deg,
+				#{$placeholder-color},
+				#{$grey-color-2} 45%,
+				#{$checkup-gray-70} 70%,
+				#{$checkup-gray-55}
+			);
+			--lv-bg: linear-gradient(
+				155deg,
+				#{$bg-color} 0,
+				#{$tertiary-color} 30%,
+				#{$grey-hover-color} 52%,
+				#{$border-color} 78%,
+				#{$light-grey-color} 100%
+			);
+			--lv-band: linear-gradient(
+				100deg,
+				#{$border-color} 0,
+				#{$light-grey-color} 30%,
+				#{$grey-color-2} 62%,
+				#{$grey-hover-color} 100%
+			);
+		}
+
+		&:hover {
+			@include checkup-hover {
+				box-shadow: $checkup-card-shadow;
+			}
+		}
+
+		&::before {
+			content: "";
+			position: absolute;
+			left: -1px;
+			right: -1px;
+			top: -1px;
+			height: 6px;
+			border-radius: $checkup-radius $checkup-radius 0 0;
+			background: var(--lv-stripe, var(--lv));
+			z-index: 2;
+		}
+
+		&--selected {
+			border-color: var(--lv-sel);
+			box-shadow: inset 0 0 0 1px var(--lv-sel), 0 0 0 0 transparent;
+		}
+
+		&--selected:hover {
+			@include checkup-hover {
+				box-shadow: inset 0 0 0 1px var(--lv-sel), $checkup-card-shadow;
+			}
+		}
+
+		h3 {
+			font-size: 20px;
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			line-height: 1.2;
+
+			@include breakpoint(small) {
+				font-size: 21px;
+			}
+
+			@include breakpoint(medium) {
+				font-size: 23px;
+			}
+
+			@include breakpoint(large) {
+				font-size: clamp(19px, 8px + 1.6cqw, 24px);
+			}
+		}
+
+		.#{$checkup}__view & {
+			@include checkup-motion {
+				--c: 0;
+			}
+		}
+
+		.#{$checkup}__view &:nth-child(2) {
+			@include checkup-motion {
+				--c: 1;
+			}
+		}
+
+		.#{$checkup}__view &:nth-child(3) {
+			@include checkup-motion {
+				--c: 2;
+			}
+		}
+
+		.#{$checkup}__view & :is(.#{$block-name}__top, .#{$checkup-ui}__price, .#{$block-name}__list li, .#{$block-name}__foot) {
+			@include checkup-motion {
+				animation: checkup-card-text 0.55s $checkup-ease backwards;
+				animation-delay: calc(140ms + var(--c) * 100ms + var(--d) * 55ms);
+			}
+		}
+
+		.#{$checkup}__view &:nth-child(n) {
+			@include checkup-motion {
+				@include breakpoint-between(xsmall, large) {
+					--c: 0;
+				}
+			}
+		}
+
+		.#{$checkup}--step1 & {
+			grid-row: auto;
+			padding: var(--program-pad-y) var(--program-pad-x);
+
+			@include breakpoint(large) {
+				grid-row: span 4;
+			}
+		}
+
+		> :not(.#{$block-name}__icon) {
+			position: relative;
+			z-index: 1;
+		}
+	}
+
+	&__cards {
+		container-type: inline-size;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--gap);
+		row-gap: var(--gap);
+
+		@include breakpoint(large) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			row-gap: 0;
+		}
+
+		.#{$checkup}--step1 & {
+			column-gap: var(--program-gap);
+
+			@include breakpoint-between(xsmall, large) {
+				row-gap: var(--program-gap);
+			}
+		}
+	}
+
+	&__foot {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px 16px;
+		flex-wrap: wrap;
+		margin-top: 26px;
+
+		.#{$checkup}__view .#{$block-name}__card & {
+			@include checkup-motion {
+				--d: 12;
+			}
+		}
+
+		.#{$checkup}--step1 & {
+			margin-top: 24px;
+		}
+	}
+
+	&__pick {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 20px;
+		border-radius: 12px;
+		border: 1.5px solid var(--lv-sel);
+		background: $bg-color;
+		color: var(--lv-deep);
+		font-weight: 700;
+		font-size: 15px;
+		white-space: nowrap;
+		transition: background 0.25s, color 0.25s;
+
+		@include breakpoint(medium) {
+			font-size: 16px;
+		}
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+
+		.#{$block-name}__card--selected & {
+			background: var(--lv-fill);
+			border-color: var(--lv-fill);
+			color: $bg-color;
+		}
+
+		.#{$block-name}__card:not(.#{$block-name}__card--selected):hover & {
+			@include checkup-hover {
+				background: var(--lv-soft);
+			}
+		}
+	}
+
+	&__desc {
+		.#{$block-name}__card & {
+			margin: 6px 0 0;
+			color: $checkup-muted;
+			font-size: 14px;
+			line-height: 1.5;
+			text-wrap: balance;
+
+			@include breakpoint(medium) {
+				font-size: 15px;
+			}
+		}
+	}
+
+	&__list {
+		list-style: none;
+		margin: 26px 0 0;
+		padding: 22px 0 0;
+		border-top: 1px dashed $checkup-line;
+		display: grid;
+		gap: 8px;
+		align-content: start;
+		font-size: 14px;
+
+		@include breakpoint(medium) {
+			font-size: 15px;
+		}
+
+		@include breakpoint(large) {
+			font-size: 16px;
+		}
+
+		.#{$checkup}__view .#{$block-name}__card & {
+			@include checkup-motion {
+				--d: 5;
+
+				animation: checkup-hl-line 0.5s linear backwards;
+				animation-delay: calc(140ms + var(--c) * 100ms + var(--d) * 55ms);
+			}
+		}
+
+		.#{$checkup}__view .#{$block-name}__card & li:nth-child(1) {
+			@include checkup-motion {
+				--d: 6;
+			}
+		}
+
+		.#{$checkup}__view .#{$block-name}__card & li:nth-child(2) {
+			@include checkup-motion {
+				--d: 7;
+			}
+		}
+
+		.#{$checkup}__view .#{$block-name}__card & li:nth-child(3) {
+			@include checkup-motion {
+				--d: 8;
+			}
+		}
+
+		.#{$checkup}__view .#{$block-name}__card & li:nth-child(4) {
+			@include checkup-motion {
+				--d: 9;
+			}
+		}
+
+		.#{$checkup}__view .#{$block-name}__card & li:nth-child(5) {
+			@include checkup-motion {
+				--d: 10;
+			}
+		}
+
+		.#{$checkup}__view .#{$block-name}__card & li:nth-child(6) {
+			@include checkup-motion {
+				--d: 11;
+			}
+		}
+
+		.#{$checkup}--step1 & {
+			margin-top: 22px;
+			padding-top: 18px;
+			gap: 6px;
+			border-top: 1px solid color.change($checkup-ink, $alpha: 0.08);
+			font-size: 14px;
+			line-height: 1.45;
+
+			@include breakpoint(medium) {
+				font-size: 15px;
+			}
+		}
+
+		li {
+			text-wrap: balance;
+		}
+	}
+
+	&__list-more {
+		.#{$block-name}__list & {
+			color: $checkup-muted;
+			font-size: 13px;
+
+			@include breakpoint(medium) {
+				font-size: 14px;
+			}
+		}
+
+		.#{$checkup}--step1 .#{$block-name}__list & {
+			font-size: 13.5px;
+		}
+	}
+
+	&__top {
+		.#{$checkup}__view .#{$block-name}__card & {
+			@include checkup-motion {
+				--d: 0;
+			}
+		}
+
+		.#{$checkup}--step1 .#{$block-name}__card & {
+			padding-right: 98px;
+
+			@include breakpoint(small) {
+				padding-right: 112px;
+			}
+
+			@include breakpoint(medium) {
+				padding-right: 130px;
+			}
+
+			@include breakpoint(large) {
+				padding-right: 110px;
+			}
+
+			@include breakpoint(xlarge) {
+				padding-right: 122px;
+			}
+
+			@include breakpoint(xxlarge) {
+				padding-right: 137px;
+			}
+		}
+
+		.#{$block-name}__card & {
+			padding-right: 36px;
+		}
+	}
+
+	&__more {
+		justify-self: start;
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		border: 0;
+		background: none;
+		padding: 4px 0;
+		font-size: 15px;
+		font-weight: 700;
+		color: $checkup-blue;
+
+		@include breakpoint(medium) {
+			font-size: 16px;
+		}
+
+		svg {
+			width: 18px;
+			height: 18px;
+			transition: transform 0.35s $checkup-spring;
+		}
+
+		&:hover svg {
+			@include checkup-hover {
+				transform: translateX(4px);
+			}
+		}
+	}
+
+	&__was {
+		.#{$checkup-ui}__price & {
+			flex-basis: 100%;
+			order: -1;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 14px;
+			font-weight: 500;
+			color: $checkup-muted;
+			letter-spacing: 0;
+
+			@include breakpoint(medium) {
+				font-size: 15px;
+			}
+		}
+
+		.#{$checkup-ui}__price & i {
+			font-style: normal;
+			font-weight: 700;
+			font-size: 13px;
+			color: var(--lv-deep, $checkup-ink);
+			background: var(--lv-soft, $light-grey-color);
+			border-radius: 6px;
+			padding: 2px 7px;
+		}
+	}
+
+	&__icon {
+		--ico: 195px;
+
+		position: absolute;
+		z-index: 0;
+		width: var(--ico);
+		height: auto;
+		top: calc(var(--ico) * var(--oy, -0.42));
+		right: calc(var(--ico) * var(--ox, -0.4));
+		pointer-events: none;
+		transform: rotate(-6deg);
+		transform-origin: 30% 70%;
+		transition: transform 0.7s $checkup-spring, filter 0.4s;
+		filter: saturate(0.92);
+
+		@include breakpoint(small) {
+			--ico: 224px;
+		}
+
+		@include breakpoint(medium) {
+			--ico: 260px;
+		}
+
+		@include breakpoint(large) {
+			--ico: 220px;
+		}
+
+		@include breakpoint(xlarge) {
+			--ico: 243px;
+		}
+
+		@include breakpoint(xxlarge) {
+			--ico: 274px;
+		}
+
+		.#{$block-name}__card--lv-start & {
+			--ox: -0.44;
+			--oy: -0.4;
+		}
+
+		.#{$block-name}__card--lv-optimal & {
+			--ico: 160px;
+			--ox: -0.2;
+			--oy: -0.14;
+
+			@include breakpoint(small) {
+				--ico: 181px;
+			}
+
+			@include breakpoint(medium) {
+				--ico: 210px;
+			}
+
+			@include breakpoint(large) {
+				--ico: 180px;
+			}
+
+			@include breakpoint(xlarge) {
+				--ico: 192px;
+			}
+
+			@include breakpoint(xxlarge) {
+				--ico: 216px;
+			}
+		}
+
+		.#{$block-name}__card--lv-extended & {
+			--ox: -0.3;
+			--oy: -0.36;
+		}
+
+		.#{$block-name}__card--selected & {
+			transform: rotate(0) scale(1.06);
+			filter: saturate(1.12);
+		}
+
+		.#{$block-name}__card:hover:not(.#{$block-name}__card--selected) & {
+			@include checkup-hover {
+				transform: rotate(-2deg) scale(1.03);
+			}
+		}
+	}
+
+	&__contact {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 16px 24px;
+		margin-top: var(--program-gap);
+		padding: var(--program-pad-y) var(--program-pad-x);
+		background: $grey-hover-color;
+		border-radius: $checkup-radius;
+
+		h2 {
+			font-size: 20px;
+			font-weight: 600;
+			line-height: 1.3;
+			max-width: 34em;
+			text-wrap: balance;
+		}
+
+		> div:first-child {
+			flex: 1 1 420px;
+			min-width: 0;
+		}
+	}
+
+	&__contact-links {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 16px;
+
+		@include breakpoint-between(xsmall, medium) {
+			width: 100%;
+		}
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+			min-height: 44px;
+			color: $checkup-navy;
+			text-decoration: none;
+			font-size: 15px;
+			text-underline-offset: 4px;
+		}
+
+		> a {
+			padding: 8px 12px;
+			border: 1px solid color.change($checkup-navy, $alpha: 0.18);
+			border-radius: 9px;
+			transition: transform 0.3s $checkup-spring, background 0.2s, opacity 0.2s, border-color 0.2s;
+		}
+
+		> a:active {
+			transform: scale(0.97);
+		}
+
+		> a:hover {
+			@include checkup-hover {
+				border-color: $checkup-navy;
+				text-decoration: none;
+			}
+		}
+	}
+
+	&__messenger {
+		.#{$block-name}__contact-links & {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 20px;
+			height: 20px;
+			flex: none;
+			opacity: 0.75;
+		}
+
+		.#{$block-name}__contact-links &--whatsapp {
+			font-family: Fontello;
+			font-size: 20px;
+			font-weight: 400;
+			font-style: normal;
+			line-height: 1;
+		}
+
+		.#{$block-name}__contact-links &--whatsapp::before {
+			content: "\f232";
+		}
+	}
+
+	&__phone {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+
+		@include breakpoint-between(xsmall, medium) {
+			flex-basis: 100%;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		span {
+			font-size: 13px;
+			color: $checkup-muted;
+		}
+
+		a {
+			min-height: 30px;
+			font-size: 18px;
+			font-weight: 600;
+			color: $checkup-ink;
+		}
+	}
+
+	&__unavailable {
+		font-size: 16px;
+		white-space: normal;
+	}
+}
+
+@keyframes checkup-card-text {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@keyframes checkup-hl-line {
+	from {
+		border-top-color: transparent;
+	}
+}

@@ -1,0 +1,339 @@
+// Шаг 2: баннер выбранной программы и карточки дополнений.
+
+@use "sass:color";
+@use "style" as *;
+@use "vars" as *;
+
+$block-name: "b-checkup-addons";
+
+.#{$block-name} {
+	&__section {
+		margin-top: 34px;
+	}
+
+	&__section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 10px;
+		margin-bottom: 14px;
+		flex-wrap: wrap;
+
+		h3 {
+			font-size: 18px;
+			font-weight: 700;
+
+			@include breakpoint(medium) {
+				font-size: 20px;
+			}
+		}
+
+		span {
+			font-size: 14px;
+			color: $checkup-muted;
+			text-wrap: balance;
+
+			@include breakpoint(medium) {
+				font-size: 15px;
+			}
+		}
+	}
+
+	&__cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+		gap: var(--gap);
+
+		&--cols2 {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+		}
+	}
+
+	&__card {
+		position: relative;
+		text-align: left;
+		background: $checkup-card;
+		border: 1px solid $border-color;
+		border-radius: $checkup-radius;
+		padding: var(--ac-py) var(--ac-px);
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		cursor: pointer;
+		transition: border-color 0.25s, box-shadow 0.3s;
+
+		&:hover {
+			@include checkup-hover {
+				box-shadow: $checkup-card-shadow;
+			}
+		}
+
+		&--on {
+			border-color: var(--lv-sel, $checkup-navy);
+			background: var(--lv-soft, $checkup-card);
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: calc($checkup-radius - 1px);
+			box-shadow: inset 0 0 0 1px transparent;
+			pointer-events: none;
+			transition: box-shadow 0.25s;
+		}
+
+		&--on::after {
+			box-shadow: inset 0 0 0 1px var(--lv-sel, $checkup-navy);
+		}
+
+		b {
+			font-size: 16px;
+			display: block;
+			padding-right: 52px;
+			text-wrap: balance;
+
+			@include breakpoint(medium) {
+				font-size: 18px;
+			}
+		}
+
+		p {
+			margin: 4px 0 0;
+			color: $checkup-muted;
+			font-size: 14px;
+			text-wrap: balance;
+
+			@include breakpoint(medium) {
+				font-size: 15px;
+			}
+		}
+
+		&--photo {
+			padding: 0;
+			overflow: hidden;
+			flex-direction: row;
+			align-items: stretch;
+			gap: 0;
+		}
+	}
+
+	&__foot {
+		.#{$block-name}__card & {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 8px;
+			margin-top: auto;
+			padding-top: 8px;
+			flex-wrap: wrap;
+		}
+	}
+
+	&__price {
+		.#{$block-name}__card & {
+			font-variant-numeric: tabular-nums;
+			font-weight: 700;
+			font-size: 16px;
+
+			@include breakpoint(medium) {
+				font-size: 18px;
+			}
+		}
+
+		.#{$block-name}__card .#{$block-name}__foot & {
+			white-space: nowrap;
+		}
+	}
+
+	&__switch {
+		position: absolute;
+		top: var(--ac-py);
+		right: var(--ac-px);
+		width: 44px;
+		height: 26px;
+		border-radius: 999px;
+		background: $checkup-line;
+		transition: background 0.25s;
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 3px;
+			left: 3px;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background: $bg-color;
+			box-shadow: 0 1px 3px color.change($checkup-black, $alpha: 0.25);
+			transition: transform 0.45s $checkup-spring;
+		}
+
+		.#{$block-name}__card--on & {
+			background: var(--lv-sel, $checkup-navy);
+		}
+
+		.#{$checkup-checkout}__mode--on & {
+			background: var(--lv-sel, $checkup-navy);
+		}
+
+		.#{$block-name}__card--on &::after {
+			transform: translateX(18px);
+		}
+
+		.#{$checkup-checkout}__mode--on &::after {
+			transform: translateX(18px);
+		}
+	}
+
+	&__photo {
+		.#{$block-name}__card--photo & {
+			background: radial-gradient(80% 80% at 50% 100%, $orange-hover-color, $checkup-cream);
+			flex: none;
+			width: 36%;
+			min-height: 200px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.#{$block-name}__card--photo & img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center 22%;
+			transition: transform 0.8s $checkup-ease;
+		}
+
+		.#{$block-name}__card--photo.#{$block-name}__card--on & img {
+			transform: scale(1.05);
+		}
+	}
+
+	&__banner {
+		--bi: 170px;
+
+		min-height: 108px;
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+		display: flex;
+		align-items: center;
+		gap: 14px 20px;
+		flex-wrap: wrap;
+		background: var(--lv-band, var(--lv-soft));
+		border: 1px solid var(--lv-line);
+		border-radius: $checkup-radius;
+		padding: 20px var(--ac-px);
+
+		@include breakpoint(small) {
+			--bi: 108px;
+
+			padding: 24px var(--ac-px) 24px calc(var(--bi) * (1 + var(--bx, -0.16)) + 20px);
+		}
+
+		@include breakpoint(large) {
+			padding: 24px var(--ac-px) 24px calc(var(--bi) * (1 + var(--bx, -0.16)) + 25px);
+		}
+
+		@include breakpoint(xlarge) {
+			--bi: 115px;
+
+			padding: 24px var(--ac-px) 24px calc(var(--bi) * (1 + var(--bx, -0.16)) + 31px);
+		}
+
+		@include breakpoint(xxlarge) {
+			--bi: 130px;
+
+			padding: 24px var(--ac-px) 24px calc(var(--bi) * (1 + var(--bx, -0.16)) + 35px);
+		}
+
+		.#{$checkup}--lv-start & {
+			--bx: -0.5;
+			--by: -0.06;
+		}
+
+		.#{$checkup}--lv-extended & {
+			--bx: -0.1;
+			--by: -0.3;
+
+			@include breakpoint-between(xsmall, small) {
+				--mx: -0.32;
+				--my: -0.36;
+			}
+		}
+
+		.#{$checkup}--lv-optimal & {
+			@include breakpoint-between(xsmall, small) {
+				--bi: 140px;
+				--mx: -0.2;
+				--my: -0.16;
+			}
+		}
+	}
+
+	&__banner-text {
+		.#{$block-name}__banner & {
+			flex: 1 1 320px;
+			min-width: 0;
+
+			@include breakpoint-between(xsmall, small) {
+				flex-basis: 100%;
+				padding-right: calc(var(--bi) * 0.42);
+			}
+		}
+
+		.#{$block-name}__banner & b {
+			display: block;
+			font-size: 17px;
+
+			@include breakpoint(medium) {
+				font-size: 19px;
+			}
+		}
+
+		.#{$block-name}__banner & span {
+			display: block;
+			color: $checkup-muted;
+			font-size: 14px;
+			margin-top: 2px;
+
+			@include breakpoint(medium) {
+				font-size: 15px;
+			}
+		}
+	}
+
+	&__banner-icon {
+		position: absolute;
+		z-index: -1;
+		width: var(--bi);
+		height: auto;
+		left: auto;
+		bottom: auto;
+		pointer-events: none;
+
+		@include breakpoint-between(xsmall, small) {
+			right: calc(var(--bi) * var(--mx, -0.42));
+			top: calc(var(--bi) * var(--my, -0.4));
+		}
+
+		@include breakpoint(small) {
+			left: calc(var(--bi) * var(--bx, -0.16));
+			bottom: calc(var(--bi) * var(--by, -0.34));
+		}
+	}
+
+	&__body {
+		.#{$block-name}__card--photo & {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			padding: var(--ac-py) var(--ac-px);
+			min-width: 0;
+			flex: 1;
+		}
+	}
+}

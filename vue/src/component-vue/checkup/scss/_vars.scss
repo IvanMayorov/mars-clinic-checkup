@@ -1,0 +1,98 @@
+// Общие переменные и миксины конструктора чек-апа.
+
+@use "sass:color";
+@use "style" as *;
+
+// Имена БЭМ-блоков
+$checkup: "b-checkup";
+$checkup-ui: "b-checkup-ui";
+$checkup-programs: "b-checkup-programs";
+$checkup-addons: "b-checkup-addons";
+$checkup-checkout: "b-checkup-checkout";
+$checkup-summary: "b-checkup-summary";
+$checkup-result: "b-checkup-result";
+$checkup-corporate: "b-checkup-corporate";
+$checkup-dialog: "b-checkup-dialog";
+
+// Цвета чек-апа, которых нет в _config.scss.
+// TODO: предложить добавить в _config.scss (src/style/_config.scss), после этого заменить здесь на переменные конфига.
+$checkup-black: #000;
+$checkup-blue-band: #dfe8fb;
+$checkup-blue-line: #c3d0ee;
+$checkup-blue-soft: #a9c0ff;
+$checkup-blue-stripe: #4a6cc0;
+$checkup-blue-dark: #24479a;
+$checkup-err: #e84355;
+$checkup-gray-90: #dfe3ea;
+$checkup-gray-87: #d9dbe1;
+$checkup-gray-84: #cfd3dc;
+$checkup-gray-81: #c9ccd4;
+$checkup-gray-79: #c3c7d0;
+$checkup-gray-77: #bcc3ce;
+$checkup-gray-74: #b4b9c6;
+$checkup-gray-70: #a7afbc;
+$checkup-gray-60: #8d96a6;
+$checkup-gray-55: #7f8898;
+$checkup-gray-49: #7a7a82;
+$checkup-gray-47: #6b7484;
+$checkup-gray-41: #5b6474;
+$checkup-gray-33: #465060;
+$checkup-ink: #2f3448;
+$checkup-muted: #6b6f7d;
+$checkup-navy: #203f8c;
+$checkup-navy-2: #18326f;
+$checkup-navy-deep: #0e2457;
+$checkup-orange-88: #ffe0c2;
+$checkup-orange-line: #ffd2ab;
+$checkup-orange-soft: #ff9a45;
+$checkup-orange-2: #ff9230;
+$checkup-orange-40: #966034;
+$checkup-orange-dark: #c95700;
+$checkup-orange-deep: #b14d00;
+$checkup-shadow: #141828;
+$checkup-warn: #b45309;
+
+// Токены чек-апа (бывшие CSS-переменные --ink, --muted и т. п.).
+$checkup-page: $bg-color;
+$checkup-bg: $brown-light-color;
+$checkup-card: $bg-color;
+$checkup-card-shadow: 0 0 24px color.change($accent-dark-color, $alpha: 0.12);
+$checkup-cream: $brown-hover-color;
+$checkup-cream-2: $brown-hover-color;
+$checkup-hover-shadow:
+	0 30px 70px -18px color.change($checkup-orange-40, $alpha: 0.14),
+	0 8px 24px -12px color.change($checkup-orange-40, $alpha: 0.08);
+$checkup-faint: $placeholder-color;
+$checkup-line: $brown-hover-color;
+$checkup-blue: $accent-color;
+$checkup-orange: $orange-color-1;
+$checkup-ok: $green-color;
+$checkup-ok-soft: $green-light-color;
+$checkup-warn-soft: $orange-light-color;
+$checkup-font: "Gilroy", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, helvetica, arial, sans-serif;
+$checkup-font-mono: "JetBrains Mono", ui-monospace, menlo, monospace;
+$checkup-container: 1502px;
+$checkup-page-bottom: 0px;
+$checkup-radius: 16px;
+$checkup-radius-lg: 24px;
+$checkup-spring: cubic-bezier(0.32, 1.42, 0.52, 1);
+$checkup-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// Медиа-условия, не связанные с шириной экрана (ширина — только через breakpoint()).
+@mixin checkup-hover {
+	@media (hover: hover) {
+		@content;
+	}
+}
+
+@mixin checkup-motion {
+	@media (prefers-reduced-motion: no-preference) {
+		@content;
+	}
+}
+
+@mixin checkup-reduced-motion {
+	@media (prefers-reduced-motion: reduce) {
+		@content;
+	}
+}
